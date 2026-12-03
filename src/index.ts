@@ -3,6 +3,7 @@ export {
     defaultLSP3ProfileMetadata,
     defaultIpfsGateway,
     LSP23LinkedContractsFactoryAddress,
+    LSP23LinkedContractsFactoryV2Address,
     upPostDeploymentModuleAddress,
     UniversalProfileInitAddress,
     LSP6KeyManagerInitAddress,

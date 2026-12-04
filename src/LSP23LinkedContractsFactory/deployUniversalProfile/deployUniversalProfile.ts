@@ -5,7 +5,7 @@ import { ALL_PERMISSIONS, ERC725YDataKeys } from '@lukso/lsp-smart-contracts';
 import {
     UniversalProfileInitAddress,
     LSP6KeyManagerInitAddress,
-    LSP23LinkedContractsFactoryAddress,
+    LSP23LinkedContractsFactoryV2Address,
     upPostDeploymentModuleAddress,
     LSP6Controller,
 } from '../..';
@@ -28,6 +28,13 @@ import {
  * @param additionalDataKeys Data keys that you want to set on deployment.
  * @param additionalDataValues Data values that you want to set on deployment.
  * @param additionalControllers Additional controllers for the deployed Universal Profile.
+ * @param salt Optional salt for the Universal Profile deployment, random if not provided.
+ * @param factoryAddress The LSP23 Linked Contracts Factory to use. Defaults to `LSP23LinkedContractsFactoryV2Address`,
+ * which every new profile must use. Only pass another factory to redeploy an existing profile (e.g. on another chain)
+ * with the same parameters: then pass the factory that profile was created with (`LSP23LinkedContractsFactoryAddress`
+ * for every profile created with V1), because the predicted addresses depend on the factory.
+ *
+ * @throws When no contract is deployed at `factoryAddress` on the signer's network.
  *
  * @returns The addresses of the Universal Profile & Key Manager.
  */
@@ -38,10 +45,24 @@ export const deployUniversalProfile = async (
     additionalDataValues: BytesLike[],
     additionalControllers: LSP6Controller[],
     salt?: BytesLike,
+    factoryAddress: string = LSP23LinkedContractsFactoryV2Address,
 ) => {
+    /// ------ Make sure the LSP23 factory exists on this network ------
+    if (!signer.provider) {
+        throw new Error('The signer must be connected to a provider.');
+    }
+
+    const factoryCode = await signer.provider.getCode(factoryAddress);
+    if (factoryCode === '0x') {
+        throw new Error(
+            `No LSP23 Linked Contracts Factory deployed at ${factoryAddress} on this network.`,
+        );
+    }
+    /// ---------------------------------------------------------------------
+
     /// ------ Contract Instance for the `LSP23LinkedContractsFactory` ------
     const LSP23LinkedContractsFactory = LSP23LinkedContractsFactory__factory.connect(
-        LSP23LinkedContractsFactoryAddress,
+        factoryAddress,
         signer,
     );
     /// ---------------------------------------------------------------------

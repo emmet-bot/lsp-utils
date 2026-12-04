@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.3.0](https://github.com/lukso-network/lsp-utils/compare/v0.2.0...v0.3.0) (2026-12-04)
+
+
+### Features
+
+* add LSP23 factory V2 and use it for new profiles ([471f293](https://github.com/lukso-network/lsp-utils/commit/471f29364163ad932eb1dbea7822a1a2da8e840b))
+
+
+### Bug Fixes
+
+* remove leading space from LSP6KeyManagerInitAddress ([0530bee](https://github.com/lukso-network/lsp-utils/commit/0530beedf8d59533444cf17d753fd977ed538c9f))
+
 ## [0.2.0](https://github.com/lukso-network/lsp-utils/compare/v0.1.0...v0.2.0) (2024-05-13)
 
 ### Features

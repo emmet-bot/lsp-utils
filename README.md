@@ -65,9 +65,10 @@ const allowedCalls = encodeAllowedCalls(
 For more informations check the [`docs`](./docs/modules.md) folder
 
 -   [IPFS](./docs/modules/IPFS.md)
--   [LSP2](./docs/modules/LSP2.md)
--   [LSP3](./docs/modules/LSP3.md)
--   [LSP4](./docs/modules/LSP4.md)
--   [LSP5](./docs/modules/LSP5.md)
--   [LSP6](./docs/modules/LSP6.md)
--   [LSP12](./docs/modules/LSP12.md)
+-   [LSP2](./docs/modules/LSP2ERC725YJSONSchema.md)
+-   [LSP3](./docs/modules/LSP3ProfileMetadata.md)
+-   [LSP4](./docs/modules/LSP4DigitalAssetMetadata.md)
+-   [LSP5](./docs/modules/LSP5ReceivedAssets.md)
+-   [LSP6](./docs/modules/LSP6KeyManager.md)
+-   [LSP12](./docs/modules/LSP12IssuedAssets.md)
+-   [LSP23](./docs/modules/LSP23LinkedContractsFactory.md): `deployUniversalProfile` uses the LSP23 Linked Contracts Factory V2 by default
